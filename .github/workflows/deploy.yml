@@ -1,0 +1,39 @@
+name: Deploy
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+jobs:
+    Deploy:
+        runs-on: ubuntu-latest
+        environment: Test
+        env:
+            SSH_USER: ${{vars.SSH_USER}}
+            SSH_HOST: ${{vars.SSH_HOST}} 
+            SSH_KEY: ${{secrets.SSH_PRIVATE_KEY}}
+        steps: 
+            - uses: actions/checkout@v4
+            - name: Install cloudflared
+              run: |
+                wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+                sudo dpkg -i cloudflared-linux-amd64.deb
+            - name: Setup SSH key
+              run: |
+                mkdir -p ~/.ssh
+                echo "${SSH_KEY}" > ~/.ssh/id_rsa.pem
+                chmod 600 ~/.ssh/id_rsa.pem
+            - name: Start ssh-agent and add key
+              uses: webfactory/ssh-agent@v0.9.1
+              with:
+                ssh-private-key:  |
+                  ${{ secrets.SSH_PRIVATE_KEY }}
+            - name: Deploy using SSH
+              run: |
+                ssh -t -o StrictHostKeyChecking=no -o "ProxyCommand=cloudflared access ssh --hostname %h" -i ~/.ssh/id_rsa.pem ${SSH_USER}@${SSH_HOST} << 'EOF'
+                  cd ~/Deployments/Portfolio/scripts
+                  chmod +x ./setup-deploy.sh
+                  bash -l -c ./setup-deploy.sh
+                EOF
+                
+
+
