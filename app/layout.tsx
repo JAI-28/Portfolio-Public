@@ -20,7 +20,7 @@ export const metadata: Metadata = {
       'Full-Stack Development | React | NodeJs | Express | Mongodb | Bootstrap | Tailwind',
     images: [
       {
-        url: '/jayasai_nagarajan.png',
+        url: 'https://jayasai-nagarajan.site/jayasai_nagarajan.png',
         width: 1200,
         height: 630,
         alt: 'Jayasai Nagarajan',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: 'Jayasai Nagarajan',
     description:
       'Full-Stack Development | React | NodeJs | Express | Mongodb | Bootstrap | Tailwind',
-    images: ['/jayasai_nagarajan.png'],
+    images: ['https://jayasai-nagarajan.site/jayasai_nagarajan.png'],
   },
 }
 
