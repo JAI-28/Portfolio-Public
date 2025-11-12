@@ -154,7 +154,7 @@ export default function HomePage() {
                 <a href="#contact">Get in touch</a>
               </Button>
               <Button variant="secondary" asChild>
-                <a href="/jayasai_nagarajan.pdf" download>
+                <a href="/Jayasai_Nagarajan.pdf" download>
                   Download Resume
                 </a>
               </Button>
