@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { MdDarkMode, MdLightMode } from "react-icons/md";
 
 export default function ThemeToggle() {
   const [isDark, setIsDark] = useState(false)
@@ -25,7 +26,7 @@ export default function ThemeToggle() {
 
   return (
     <Button variant="outline" size="sm" onClick={toggle} aria-pressed={isDark} aria-label="Toggle dark mode">
-      {isDark ? "Dark" : "Light"}
+      {isDark ? <MdDarkMode></MdDarkMode> : <MdLightMode></MdLightMode>}
     </Button>
   )
 }

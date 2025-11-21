@@ -11,6 +11,7 @@ import ExperienceItem from "@/components/experience-item"
 import ContactForm from "@/components/contact-form"
 // import BounceBall from "@/components/bouncingball"
 import dynamic from "next/dynamic";
+import { useState } from "react"
 
 const ParticlesBackground = dynamic(() => import("@/components/bouncingball"), {
     ssr: false,
@@ -104,32 +105,58 @@ const experience = [
 
 export default function HomePage() {
     const reduceMotion = useReducedMotion()
-
+    const [isOpen, setIsOpen] = useState(false);
     return (
         <main className="min-h-dvh">
             <ParticlesBackground></ParticlesBackground>
             {/* Header */}
-            <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-                <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-                    <a href="#home" className="font-semibold tracking-tight text-balance">
-                        <span className="text-primary">Jayasai</span> Nagarajan
-                    </a>
-                    <nav className="flex items-center gap-2">
-                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#skills">
-                            Skills
-                        </a>
-                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#experience">
-                            Experience
-                        </a>
-                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#projects">
-                            Projects
-                        </a>
-                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#contact">
-                            Contact
-                        </a>
+            <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+                <a href="#home" className="font-semibold tracking-tight text-balance">
+                <span className="text-primary">Jayasai</span> Nagarajan
+                </a>
+
+                {/* Desktop menu */}
+                <nav className="hidden md:flex items-center gap-2">
+                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#skills">Skills</a>
+                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#experience">Experience</a>
+                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#projects">Projects</a>
+                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#contact">Contact</a>
+                <ThemeToggle />
+                </nav>
+
+                {/* Mobile menu button */}
+                <button
+                className="md:hidden flex items-center"
+                onClick={() => setIsOpen(!isOpen)}
+                aria-label="Toggle Menu"
+                >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    {isOpen ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    ) : (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                    )}
+                </svg>
+                </button>
+            </div>
+
+            {/* Mobile dropdown */}
+            <div
+                className={`absolute md:hidden overflow-hidden transition-all duration-300 ease-in-out w-100 ${
+                isOpen ? "max-h-96" : "max-h-0"
+                }`}
+            >
+                <nav className="flex flex-col items-center gap-4 px-4 pb-4 pt-2 bg-background backdrop-blur">
+                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#skills" onClick={() => setIsOpen(false)}>Skills</a>
+                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#experience" onClick={() => setIsOpen(false)}>Experience</a>
+                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#projects" onClick={() => setIsOpen(false)}>Projects</a>
+                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#contact" onClick={() => setIsOpen(false)}>Contact</a>
+                    <div className="w-10">
                         <ThemeToggle />
-                    </nav>
-                </div>
+                    </div>
+                </nav>
+            </div>
             </header>
 
             {/* Hero */}
