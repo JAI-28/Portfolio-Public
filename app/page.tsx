@@ -143,7 +143,7 @@ export default function HomePage() {
 
             {/* Mobile dropdown */}
             <div
-                className={`absolute md:hidden overflow-hidden transition-all duration-300 ease-in-out w-100 ${
+                className={`absolute md:hidden overflow-hidden transition-all duration-300 ease-in-out w-full ${
                 isOpen ? "max-h-96" : "max-h-0"
                 }`}
             >
