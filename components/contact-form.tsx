@@ -36,7 +36,7 @@ export default function ContactForm() {
         <input
           name="name"
           required
-          className="rounded-md border bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
+          className="rounded-md border border-muted bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
           placeholder="Your name"
         />
       </label>
@@ -46,7 +46,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           required
-          className="rounded-md border bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
+          className="rounded-md border border-muted bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
           placeholder="you@example.com"
         />
       </label>
@@ -56,7 +56,7 @@ export default function ContactForm() {
           name="message"
           rows={4}
           required
-          className="rounded-md border bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
+          className="rounded-md border border-muted bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
           placeholder="How can I help?"
         />
       </label>

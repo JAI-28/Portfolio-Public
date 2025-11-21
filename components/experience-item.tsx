@@ -17,7 +17,7 @@ export default function ExperienceItem({ company, role, period, bullets }: Props
       whileHover={reduceMotion ? undefined : { y: -2 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
     >
-      <Card className="h-full">
+      <Card className="h-full border-muted">
         <CardHeader>
           <CardTitle className="text-lg">{role}</CardTitle>
           <CardDescription>

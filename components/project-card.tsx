@@ -18,7 +18,7 @@ export default function ProjectCard({ title, period, description, tags, image }:
       whileHover={reduceMotion ? undefined : { y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
-      <Card className="h-full overflow-hidden">
+      <Card className="h-full overflow-hidden border-muted">
         <div className="relative aspect-[16/9] w-full overflow-hidden">
           <img src={image || "/placeholder.svg"} alt={`${title} preview`} className="h-full w-full object-cover" />
         </div>
