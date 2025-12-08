@@ -12,6 +12,10 @@ import ContactForm from "@/components/contact-form"
 // import BounceBall from "@/components/bouncingball"
 import dynamic from "next/dynamic";
 import { useState } from "react"
+import { MdDarkMode, MdLightMode } from "react-icons/md"
+import Typewriter from 'typewriter-effect';
+import { Avatar, AvatarImage } from "@radix-ui/react-avatar"
+import Starry_animation from "@/components/starry_animation"
 
 const ParticlesBackground = dynamic(() => import("@/components/bouncingball"), {
     ssr: false,
@@ -108,61 +112,60 @@ export default function HomePage() {
     const [isOpen, setIsOpen] = useState(false);
     return (
         <main className="min-h-dvh">
-            <ParticlesBackground></ParticlesBackground>
+            {/* <ParticlesBackground></ParticlesBackground> */}
+            <Starry_animation></Starry_animation>
             {/* Header */}
             <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-                <a href="#home" className="font-semibold tracking-tight text-balance">
-                <span className="text-primary">Jayasai</span> Nagarajan
-                </a>
+                <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+                    <a href="#home" className="font-semibold tracking-tight text-balance">
+                        <span className="text-primary text-2xl">Jayasai</span> <span className="text-2xl">Nagarajan</span>
+                    </a>
 
-                {/* Desktop menu */}
-                <nav className="hidden md:flex items-center gap-2">
-                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#skills">Skills</a>
-                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#experience">Experience</a>
-                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#projects">Projects</a>
-                <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#contact">Contact</a>
-                <ThemeToggle />
-                </nav>
-
-                {/* Mobile menu button */}
-                <button
-                className="md:hidden flex items-center"
-                onClick={() => setIsOpen(!isOpen)}
-                aria-label="Toggle Menu"
-                >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    {isOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    ) : (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                    )}
-                </svg>
-                </button>
-            </div>
-
-            {/* Mobile dropdown */}
-            <div
-                className={`absolute md:hidden overflow-hidden transition-all duration-300 ease-in-out w-full ${
-                isOpen ? "max-h-96" : "max-h-0"
-                }`}
-            >
-                <nav className="flex flex-col items-center gap-4 px-4 pb-4 pt-2 bg-background backdrop-blur">
-                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#skills" onClick={() => setIsOpen(false)}>Skills</a>
-                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#experience" onClick={() => setIsOpen(false)}>Experience</a>
-                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#projects" onClick={() => setIsOpen(false)}>Projects</a>
-                    <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#contact" onClick={() => setIsOpen(false)}>Contact</a>
-                    <div className="w-10">
+                    {/* Desktop menu */}
+                    <nav className="hidden md:flex items-center gap-6">
+                        <a className="text-md opacity-80 hover:opacity-100 transition-all duration-200 hover:underline underline-offset-2" href="#skills">Skills</a>
+                        <a className="text-md opacity-80 hover:opacity-100  transition-all duration-200 hover:underline underline-offset-2" href="#experience">Experience</a>
+                        <a className="text-md opacity-80 hover:opacity-100  transition-all duration-200 hover:underline underline-offset-2" href="#projects">Projects</a>
+                        <a className="text-md opacity-80 hover:opacity-100  transition-all duration-200 hover:underline underline-offset-2" href="#contact">Contact</a>
                         <ThemeToggle />
+                    </nav>
+
+                    {/* Mobile menu button */}
+                    <div className="md:hidden flex flex-row gap-2">
+                        <div className="w-10">
+                            <ThemeToggle />
+                        </div>
+                        <Button variant="outline" size="sm" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle Menu">
+                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                {isOpen ? (
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                ) : (
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                                )}
+                            </svg>
+                        </Button>
                     </div>
-                </nav>
-            </div>
+                </div>
+
+                {/* Mobile dropdown */}
+                <div
+                    className={`absolute md:hidden overflow-hidden transition-all duration-300 ease-in-out w-full ${
+                    isOpen ? "max-h-96" : "max-h-0"
+                    }`}
+                >
+                    <nav className="flex flex-col items-center gap-4 px-4 pb-4 pt-2 bg-background backdrop-blur">
+                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#skills" onClick={() => setIsOpen(false)}>Skills</a>
+                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#experience" onClick={() => setIsOpen(false)}>Experience</a>
+                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#projects" onClick={() => setIsOpen(false)}>Projects</a>
+                        <a className="text-sm opacity-80 hover:opacity-100 transition-opacity" href="#contact" onClick={() => setIsOpen(false)}>Contact</a>
+                    </nav>
+                </div>
             </header>
 
             {/* Hero */}
-            <section id="home" className="mx-auto max-w-6xl px-4 pt-12 pb-8 md:pt-16">
-                <div className="grid items-center gap-8 md:grid-cols-5">
-                    <div className="md:col-span-3">
+            <section id="home" className="mx-auto max-w-6xl px-4 pt-12 pb-8 md:pt-16 min-h-[calc(100vh-64px)]">
+                <div className="grid items-center gap-5 md:grid-cols-8">
+                    <div className="md:col-span-5">
                         <motion.h1
                             initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
                             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -170,7 +173,14 @@ export default function HomePage() {
                             transition={{ duration: 0.5, ease: "easeOut" }}
                             className="text-pretty text-3xl font-semibold leading-tight md:text-5xl"
                         >
-                            Software Developer based in Chennai, building modern web experiences.
+                            Hi I'm Jayasai Nagarajan
+                            <Typewriter
+                                options={{
+                                    strings: ['Mern Stack Developer', 'PC Builder', 'The Server Guy', 'Casual Gamer'],
+                                    autoStart: true,
+                                    loop: true,
+                                }}
+                            />
                         </motion.h1>
                         <motion.p
                             initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -206,27 +216,14 @@ export default function HomePage() {
                             </a>
                         </div>
                     </div>
-
-                    <div className="md:col-span-2">
-                        <motion.div
-                            initial={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
-                            whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <Card className="border-muted bg-card/70 backdrop-blur">
-                                <CardHeader>
-                                    <CardTitle className="text-lg">At a glance</CardTitle>
-                                    <CardDescription>Key strengths & recent wins</CardDescription>
-                                </CardHeader>
-                                <CardContent className="space-y-2 text-sm">
-                                    <p>• Frontend revamp improved engagement by 30%</p>
-                                    <p>• QA + testing reduced bugs by 40%</p>
-                                    <p>• Redesign increased retention by 25%</p>
-                                    <p>• Backend optimization cut downtime by 40%</p>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
+                    <div className="md:col-span-3">
+                        <Avatar>
+                            <AvatarImage
+                                src="/jayasai-nagarajan.webp"
+                                className="hidden lg:block md:block aspect-square rounded-full overflow-hidden w-full h-full object-cover"
+                                alt="Jayasai Nagarajan"
+                            />
+                        </Avatar>
                     </div>
                 </div>
             </section>

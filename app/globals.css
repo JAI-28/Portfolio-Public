@@ -130,9 +130,10 @@
     }
 
     html {
-        background: linear-gradient(163deg, var(--primary) 0%, var(--secondary) 70%, var(--background) 100%);
+        background: linear-gradient(163deg, var(--primary) 0%, var(--secondary) 50%, var(--background) 100%);
         width: 100%;
-        background-attachment: fixed
+        background-attachment: fixed;
+        scroll-behavior: smooth;
     }
 
     .background-balls {
@@ -145,12 +146,22 @@
         /* background: linear-gradient(175deg, var(--primary) 0%, var(--secondary) 70%, var(--background) 100%); */
     }
 
-    .background-balls::after {
+    /* .background-balls::after {
         content: '';
         position: absolute;
         inset: 0;
         backdrop-filter: blur(5px);
         opacity: 0.7;
+    } */
+    ::-webkit-scrollbar{
+        width: 7px;
+    }
+    ::-webkit-scrollbar-thumb{
+        background: var(--primary);
+        border-radius: 12px;
+    }
+    ::-webkit-scrollbar-track{
+        background: #222831;
     }
 
 }
