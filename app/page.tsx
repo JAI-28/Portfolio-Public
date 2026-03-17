@@ -10,16 +10,16 @@ import ProjectCard from "@/components/project-card"
 import ExperienceItem from "@/components/experience-item"
 import ContactForm from "@/components/contact-form"
 // import BounceBall from "@/components/bouncingball"
-import dynamic from "next/dynamic";
+// import dynamic from "next/dynamic";
 import { useState } from "react"
-import { MdDarkMode, MdLightMode } from "react-icons/md"
+// import { MdDarkMode, MdLightMode } from "react-icons/md"
 import Typewriter from 'typewriter-effect';
 import { Avatar, AvatarImage } from "@radix-ui/react-avatar"
 import Starry_animation from "@/components/starry_animation"
 
-const ParticlesBackground = dynamic(() => import("@/components/bouncingball"), {
-    ssr: false,
-});
+// const ParticlesBackground = dynamic(() => import("@/components/bouncingball"), {
+//     ssr: false,
+// });
 
 const skills = [
     "React",
