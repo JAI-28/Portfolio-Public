@@ -1,31 +1,37 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { useToast } from "@/hooks/use-toast"
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ContactForm() {
-  const { toast } = useToast()
-  const [loading, setLoading] = useState(false)
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
 
   async function onSubmit(formData: FormData) {
     try {
-      setLoading(true)
-      const res = await fetch("/api/contact", {
-        method: "POST",
+      setLoading(true);
+      const res = await fetch('/api/contact', {
+        method: 'POST',
         body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
+          name: formData.get('name'),
+          email: formData.get('email'),
+          message: formData.get('message'),
         }),
-        headers: { "Content-Type": "application/json" },
-      })
-      if (!res.ok) throw new Error("Failed")
-      toast({ title: "Message sent", description: "Thanks! I will reply soon." })
+        headers: { 'Content-Type': 'application/json' },
+      });
+      if (!res.ok) throw new Error('Failed');
+      toast({
+        title: 'Message sent',
+        description: 'Thanks! I will reply soon.',
+      });
     } catch {
-      toast({ title: "Something went wrong", description: "Please try again later." })
+      toast({
+        title: 'Something went wrong',
+        description: 'Please try again later.',
+      });
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 
@@ -62,10 +68,12 @@ export default function ContactForm() {
       </label>
       <div className="flex items-center gap-2">
         <Button type="submit" disabled={loading}>
-          {loading ? "Sending…" : "Send message"}
+          {loading ? 'Sending…' : 'Send message'}
         </Button>
-        <span className="text-xs text-muted-foreground">Or email directly: jayasai.nagarajan@gmail.com</span>
+        <span className="text-xs text-muted-foreground">
+          Or email directly: jayasai.nagarajan@gmail.com
+        </span>
       </div>
     </form>
-  )
+  );
 }

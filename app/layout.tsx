@@ -1,11 +1,12 @@
-import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
-import './globals.css'
+import type { Metadata } from 'next';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Jayasai Nagarajan',
-  description: 'Full-Stack Development | React | NodeJs | Express | Mongodb | Bootstrap | Tailwind',
+  description:
+    'Full-Stack Development | React | NodeJs | Express | Mongodb | Bootstrap | Tailwind',
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
@@ -34,12 +35,12 @@ export const metadata: Metadata = {
       'Full-Stack Development | React | NodeJs | Express | Mongodb | Bootstrap | Tailwind',
     images: ['https://jayasai-nagarajan.site/jayasai_nagarajan.png'],
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en">
@@ -47,5 +48,5 @@ export default function RootLayout({
         {children}
       </body>
     </html>
-  )
+  );
 }
