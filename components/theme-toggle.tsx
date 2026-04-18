@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { MdDarkMode, MdLightMode } from 'react-icons/md';
 
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     // initialize from localStorage or prefers-color-scheme
