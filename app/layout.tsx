@@ -48,7 +48,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <Script src="https://www.google.com/recaptcha/enterprise.js?render=6LeKQ74sAAAAAORoko81P1mGmULryo1rmau8NJUn" strategy="beforeInteractive" />
+        <Script
+          src="https://www.google.com/recaptcha/enterprise.js?render=6LeKQ74sAAAAAORoko81P1mGmULryo1rmau8NJUn"
+          strategy="beforeInteractive"
+        />
       </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         {children}
