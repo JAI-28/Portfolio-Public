@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
+import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { Toaster } from '@/components/ui/toaster';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,8 +47,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <Script src="https://www.google.com/recaptcha/enterprise.js?render=6LeKQ74sAAAAAORoko81P1mGmULryo1rmau8NJUn" strategy="beforeInteractive" />
+      </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         {children}
+        <Toaster />
       </body>
     </html>
   );

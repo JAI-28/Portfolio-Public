@@ -5,6 +5,20 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
 
+declare global {
+  interface Window {
+    grecaptcha: {
+      enterprise: {
+        ready: (cb: () => void) => void;
+        execute: (
+          siteKey: string,
+          options: { action: string }
+        ) => Promise<string>;
+      };
+    };
+  }
+}
+
 export default function ContactForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
@@ -12,24 +26,38 @@ export default function ContactForm() {
   async function onSubmit(formData: FormData) {
     try {
       setLoading(true);
+
+      const token = await new Promise<string>((resolve) => {
+        window.grecaptcha.enterprise.ready(async () => {
+          const t = await window.grecaptcha.enterprise.execute(
+            '6LeKQ74sAAAAAORoko81P1mGmULryo1rmau8NJUn',
+            { action: 'contact_form' }
+          );
+          resolve(t);
+        });
+      });
+
       const res = await fetch('/api/contact', {
         method: 'POST',
         body: JSON.stringify({
           name: formData.get('name'),
           email: formData.get('email'),
           message: formData.get('message'),
+          token: token,
         }),
         headers: { 'Content-Type': 'application/json' },
       });
-      if (!res.ok) throw new Error('Failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to send message');
       toast({
         title: 'Message sent',
         description: 'Thanks! I will reply soon.',
       });
-    } catch {
+    } catch (error: any) {
       toast({
         title: 'Something went wrong',
-        description: 'Please try again later.',
+        description: error.message || 'Please try again later.',
+        variant: 'destructive',
       });
     } finally {
       setLoading(false);
