@@ -21,27 +21,38 @@ export default function AnimatedSection({
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id={id} className="mx-auto max-w-6xl px-4 py-10 md:py-14">
+    <section
+      id={id}
+      className="mx-auto max-w-6xl px-4 py-12 md:py-20 scroll-mt-20"
+    >
       {(title || subtitle) && (
-        <div className="mb-6">
+        <div className="mb-10 text-center md:text-left">
           {title ? (
             <motion.h2
-              initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              initial={
+                reduceMotion
+                  ? undefined
+                  : { opacity: 0, scale: 0.9, filter: 'blur(10px)' }
+              }
+              whileInView={
+                reduceMotion
+                  ? undefined
+                  : { opacity: 1, scale: 1, filter: 'blur(0px)' }
+              }
               viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="text-pretty text-2xl font-semibold md:text-3xl"
+              transition={{ duration: 0.5, type: 'spring', bounce: 0.4 }}
+              className="text-pretty text-3xl font-bold md:text-4xl tracking-tight"
             >
               {title}
             </motion.h2>
           ) : null}
           {subtitle ? (
             <motion.p
-              initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+              initial={reduceMotion ? undefined : { opacity: 0, y: 10 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.05, duration: 0.4 }}
-              className="mt-1 text-muted-foreground"
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="mt-3 text-muted-foreground text-lg"
             >
               {subtitle}
             </motion.p>
@@ -49,10 +60,10 @@ export default function AnimatedSection({
         </div>
       )}
       <motion.div
-        initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
+        initial={reduceMotion ? undefined : { opacity: 0, y: 30 }}
         whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.6, type: 'spring', bounce: 0.3 }}
         className={cn('w-full', className)}
       >
         {children}

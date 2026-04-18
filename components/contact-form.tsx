@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { Send } from 'lucide-react';
 
 export default function ContactForm() {
   const { toast } = useToast();
@@ -36,42 +37,62 @@ export default function ContactForm() {
   }
 
   return (
-    <form action={onSubmit} className="grid gap-3">
-      <label className="grid gap-1 text-sm">
-        <span>Name</span>
+    <form action={onSubmit} className="grid gap-5">
+      <div className="grid gap-1.5 text-base">
+        <label htmlFor="name" className="font-medium text-foreground/80">
+          Name
+        </label>
         <input
+          id="name"
           name="name"
           required
-          className="rounded-md border border-muted bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
+          className="rounded-lg border border-border bg-background/50 px-3 py-2.5 outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary hover:border-primary/50 shadow-sm"
           placeholder="Your name"
         />
-      </label>
-      <label className="grid gap-1 text-sm">
-        <span>Email</span>
+      </div>
+      <div className="grid gap-1.5 text-base">
+        <label htmlFor="email" className="font-medium text-foreground/80">
+          Email
+        </label>
         <input
+          id="email"
           name="email"
           type="email"
           required
-          className="rounded-md border border-muted bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
+          className="rounded-lg border border-border bg-background/50 px-3 py-2.5 outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary hover:border-primary/50 shadow-sm"
           placeholder="you@example.com"
         />
-      </label>
-      <label className="grid gap-1 text-sm">
-        <span>Message</span>
+      </div>
+      <div className="grid gap-1.5 text-base">
+        <label htmlFor="message" className="font-medium text-foreground/80">
+          Message
+        </label>
         <textarea
+          id="message"
           name="message"
           rows={4}
           required
-          className="rounded-md border border-muted bg-background px-3 py-2 outline-none ring-0 focus-visible:ring-2 focus-visible:ring-primary"
+          className="rounded-lg border border-border bg-background/50 px-3 py-2.5 outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary hover:border-primary/50 shadow-sm resize-none"
           placeholder="How can I help?"
         />
-      </label>
-      <div className="flex items-center gap-2">
-        <Button type="submit" disabled={loading}>
-          {loading ? 'Sending…' : 'Send message'}
+      </div>
+      <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+        <Button
+          type="submit"
+          disabled={loading}
+          className="w-full sm:w-auto shadow-md group transition-all duration-300"
+        >
+          {loading ? (
+            'Sending…'
+          ) : (
+            <span className="flex items-center gap-2">
+              Send Message
+              <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
+            </span>
+          )}
         </Button>
-        <span className="text-xs text-muted-foreground">
-          Or email directly: jayasai.nagarajan@gmail.com
+        <span className="text-sm text-muted-foreground mt-2 sm:mt-0">
+          Usually replies within 24 hours.
         </span>
       </div>
     </form>
