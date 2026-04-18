@@ -15,17 +15,17 @@ export default function AboutSection() {
         <CardContent className="p-6 md:p-8 space-y-5">
           <p className="text-lg leading-relaxed text-muted-foreground">
             I&apos;m a full-stack developer with{' '}
-            <strong>3+ years of experience</strong> building scalable web
-            applications using the <strong>MERN stack</strong>. I focus on
-            writing clean, maintainable code and delivering production-ready
-            systems.
+            <strong>3+ years of experience</strong> building web applications
+            using <strong>MERN stack</strong>. I focus on writing clean,
+            maintainable code and delivering production-ready systems.
           </p>
 
           <p className="text-lg leading-relaxed text-muted-foreground">
-            At Camp Automation, I contributed to a{' '}
-            <strong>marketing automation platform</strong>, improving UI/UX and
-            system performance, and was recognized for impactful frontend
-            improvements.
+            Currently, I’m working at{' '}
+            <strong>Adglobal360 India Pvt. Ltd</strong> as a
+            <strong> Delivery Engineer</strong>, focusing on scalable backend
+            systems, microservices, and API development for high-traffic
+            production environments.
           </p>
 
           <div className="grid md:grid-cols-2 gap-4 pt-4">
