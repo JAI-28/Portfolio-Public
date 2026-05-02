@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { RecaptchaEnterpriseServiceClient } from '@google-cloud/recaptcha-enterprise';
+import { sendMail } from '@/lib/mail';
 
 const recaptchaClient = new RecaptchaEnterpriseServiceClient({
   ...(process.env.GOOGLE_CLIENT_EMAIL &&
@@ -84,8 +85,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // In a real app, send email or store in DB here.
-    console.log('[contact] message received', data);
+    // Send email asynchronously
+    try {
+      await sendMail({
+        name: data.name,
+        email: data.email,
+        message: data.message,
+      });
+      console.log('[contact] Email sent successfully');
+    } catch (mailError) {
+      console.error('[contact] Error sending email:', mailError);
+      // We still return ok: true if reCAPTCHA passed, or should we fail?
+      // Usually, if the email fails, we should let the user know, but reCAPTCHA was the main hurdle.
+      // Let's return an error if email fails so the user can try again or know it failed.
+      return NextResponse.json(
+        { ok: false, error: 'Failed to send email' },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error('Error handling contact form:', e);

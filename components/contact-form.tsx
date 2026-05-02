@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { Send } from 'lucide-react';
+import { Send, Loader2 } from 'lucide-react';
 
 declare global {
   interface Window {
@@ -22,9 +22,12 @@ declare global {
 export default function ContactForm() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   async function onSubmit(formData: FormData) {
+    const startTime = Date.now();
     try {
+      console.log('Submitting form, setting loading to true');
       setLoading(true);
 
       const token = await new Promise<string>((resolve) => {
@@ -49,10 +52,16 @@ export default function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Failed to send message');
+      
       toast({
         title: 'Message sent',
         description: 'Thanks! I will reply soon.',
       });
+
+      // Reset form on success
+      if (formRef.current) {
+        formRef.current.reset();
+      }
     } catch (error: any) {
       toast({
         title: 'Something went wrong',
@@ -60,12 +69,24 @@ export default function ContactForm() {
         variant: 'destructive',
       });
     } finally {
-      setLoading(false);
+      // Ensure loading state lasts at least 800ms for visibility
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, 800 - elapsed);
+      setTimeout(() => {
+        setLoading(false);
+      }, remaining);
     }
   }
 
   return (
-    <form action={onSubmit} className="grid gap-5">
+    <form
+      ref={formRef}
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(new FormData(e.currentTarget));
+      }}
+      className="grid gap-5"
+    >
       <div className="grid gap-1.5 text-base">
         <label htmlFor="name" className="font-medium text-foreground/80">
           Name
@@ -110,15 +131,18 @@ export default function ContactForm() {
         <Button
           type="submit"
           disabled={loading}
-          className="w-full sm:w-auto shadow-md group transition-all duration-300"
+          className="w-full sm:w-auto shadow-md group transition-all duration-300 active:scale-95 cursor-pointer disabled:cursor-not-allowed"
         >
           {loading ? (
-            'Sending…'
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Sending…</span>
+            </>
           ) : (
-            <span className="flex items-center gap-2">
-              Send Message
-              <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
-            </span>
+            <>
+              <span>Send Message</span>
+              <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300" />
+            </>
           )}
         </Button>
         <span className="text-sm text-muted-foreground mt-2 sm:mt-0">
