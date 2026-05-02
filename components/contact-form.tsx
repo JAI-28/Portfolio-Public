@@ -100,7 +100,9 @@ export default function ContactForm() {
           name="message"
           rows={4}
           required
-          className="rounded-lg border border-border bg-background/50 px-3 py-2.5 outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary hover:border-primary/50 shadow-sm resize-none"
+          className="rounded-lg border border-border bg-background/50 px-3 py-2.5 outline-none transition-all 
+            focus:border-primary focus:ring-1 focus:ring-primary hover:border-primary/50 shadow-sm resize-none
+            placeholder:text-gray-400"
           placeholder="How can I help?"
         />
       </div>
